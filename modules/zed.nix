@@ -9,22 +9,11 @@
 
     userSettings = {
       vim_mode = true;
+
       search = {
         regex = true;
       };
       use_smartcase_search = true;
-
-      agent = {
-        default_model = {
-          provider = "google";
-          model = "gemini-3.1-pro-preview";
-        };
-      };
-      agent_servers = {
-        gemini = {
-          type = "registry";
-        };
-      };
 
       theme = {
         mode = "dark";
