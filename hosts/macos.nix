@@ -115,6 +115,10 @@
       "pam-reattach"  # Required by sudo via TouchID.
       "pinentry-mac"
       "mas"  # Required by this homebrew plugin to ensure it stays installed.
+
+      # Transcribe with Claude.
+      "whisper.cpp"
+      "ffmpeg"
     ];
 
     casks = [
