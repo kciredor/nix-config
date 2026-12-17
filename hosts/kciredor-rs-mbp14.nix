@@ -35,7 +35,7 @@
     };
   };
 
-  programs.zsh.history.path = lib.mkForce "$HOME/.HOME/dotfiles/zsh_history";
+  programs.zsh.history.path = lib.mkForce "$HOME/.HOME/eng/dotfiles/zsh_history";
 
   programs.zsh.initContent = ''
     export SSH_AUTH_SOCK=~/.ssh/agent.sock

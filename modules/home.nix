@@ -241,14 +241,16 @@
 
     fzf = {
       enable = true;
-      enableBashIntegration = true;
-      enableZshIntegration = true;
     };
 
-    autojump = {
+    zoxide = {
       enable = true;
       enableBashIntegration = true;
       enableZshIntegration = true;
+
+      options = [
+        "--cmd j"
+      ];
     };
 
     ssh = {
