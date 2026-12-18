@@ -137,6 +137,7 @@
 
       "tradingview"
       "ableton-live-suite"
+      "garmin-express"
 
       "firefox"  # Temp.
     ];
