@@ -33,11 +33,11 @@
 
     # Bootstrap using `bootstrap/linux.sh`.
     homeConfigurations = {
-      "kciredor@rs-mbp14" = home-manager.lib.homeManagerConfiguration {
+      "kciredor@rs-macbook" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
         extraSpecialArgs = { inherit inputs outputs; };
         modules = [
-          ./hosts/kciredor-rs-mbp14.nix
+          ./hosts/kciredor-rs-macbook.nix
         ];
       };
       "kciredor@starbook" = home-manager.lib.homeManagerConfiguration {

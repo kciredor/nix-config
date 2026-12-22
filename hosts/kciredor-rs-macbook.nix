@@ -13,8 +13,8 @@
   };
 
   home.shellAliases = {
-    rebuild = "sudo darwin-rebuild switch --flake $HOME/eng/nix-config#macos && home-manager switch -b backup --flake $HOME/eng/nix-config#kciredor@rs-mbp14";
-    vinix   = "vim ~/eng/nix-config/flake.nix ~/eng/nix-config/hosts/kciredor-rs-mbp14.nix ~/eng/nix-config/hosts/macos.nix ~/eng/nix-config/modules/macos.nix ~/eng/nix-config/modules/home.nix ~/eng/nix-config/modules/mail.nix";
+    rebuild = "sudo darwin-rebuild switch --flake $HOME/eng/nix-config#macos && home-manager switch -b backup --flake $HOME/eng/nix-config#kciredor@rs-macbook";
+    vinix   = "vim ~/eng/nix-config/flake.nix ~/eng/nix-config/hosts/kciredor-rs-macbook.nix ~/eng/nix-config/hosts/macos.nix ~/eng/nix-config/modules/macos.nix ~/eng/nix-config/modules/home.nix ~/eng/nix-config/modules/mail.nix";
   };
 
   programs.git = {
