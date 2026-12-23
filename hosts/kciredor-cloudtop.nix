@@ -16,25 +16,8 @@
     vinix   = "vim ~/nix-config/flake.nix ~/nix-config/hosts/kciredor-cloudtop.nix ~/nix-config/modules/home.nix ~/nix-config/modules/linux.nix";
   };
 
-  programs.git = {
-    settings = {
-      user = {
-        name = "Roderick Schaefer";
-        email = "kciredor@google.com";
-      };
-    };
-  };
-
-  programs.jujutsu = {
-    settings = {
-      user = {
-        name = "Roderick Schaefer";
-        email = "kciredor@google.com";
-      };
-    };
-  };
-
   systemd.user.startServices = lib.mkForce "suggest";
-  programs.tmux.shell = "${pkgs.zsh}/bin/zsh";
+
+  programs.git.settings.user.email = "kciredor@google.com";
   programs.bash.initExtra = "export SHELL=${pkgs.zsh}/bin/zsh; tmux attach -t kciredor || tmux new -s kciredor";
 }

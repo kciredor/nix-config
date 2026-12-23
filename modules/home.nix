@@ -3,19 +3,9 @@
     ./helix.nix
   ];
 
-  nixpkgs.config = {
-    allowUnfree = true;
-    experimental-features = "nix-command flakes";
-  };
   news.display = "silent";
 
   home = {
-    keyboard = {
-      options = [
-        "caps:swapescape"
-      ];
-    };
-
     activation = {
       shell = lib.hm.dag.entryAfter ["writeBoundary"] ''
         $DRY_RUN_CMD grep -q $HOME/.nix-profile/bin/zsh /etc/shells || ((echo "$HOME/.nix-profile/bin/zsh" | /usr/bin/sudo /usr/bin/tee -a /etc/shells >/dev/null) && (grep -q $USER /etc/passwd && /usr/bin/sudo /usr/bin/chsh -s $HOME/.nix-profile/bin/zsh $USER))
@@ -79,10 +69,14 @@
       hugo
       dart-sass  # Required by Hugo.
 
-      # XXX: File issue on Github: on MacOS mistakenly looks for core_ghidra.dylib in /nix/store/xxx-rz-ghidra-0.7.0/lib/plugins/../../.
       (rizin.withPlugins (ps: with ps; [
         jsdec
-        rz-ghidra
+        # On MacOS the asm/analysis plugins link to $out/lib/core_ghidra.dylib, but it is installed in lib/rizin/plugins.
+        (if stdenv.hostPlatform.isDarwin then rz-ghidra.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            ln -s rizin/plugins/core_ghidra.dylib $out/lib/core_ghidra.dylib
+          '';
+        }) else rz-ghidra)
         sigdb
       ]))
     ];
@@ -204,10 +198,9 @@
       escapeTime = 0;
       keyMode = "vi";
       terminal = "screen-256color";
+      shell = "${pkgs.zsh}/bin/zsh";
 
       extraConfig = ''
-        set-option -g default-command $SHELL  # XXX: Latest tmux defaults to sh instead of my shell.
-
         setw -g monitor-activity on
         set  -g visual-activity on
         set  -g status-interval 1
@@ -270,6 +263,11 @@
       ignores = [ "*~" ];
 
       settings = {
+        user = {
+          name = "Roderick Schaefer";
+          email = lib.mkDefault "roderick@kciredor.com";
+        };
+
         aliases = {
           cleanup = "!git branch --merged | grep  -v '\\*\\|main\\|master' | xargs -n 1 git branch -d";
         };
@@ -309,6 +307,10 @@
       enable = true;
 
       settings = {
+        user = {
+          inherit (config.programs.git.settings.user) name email;
+        };
+
         ui = {
           merge-editor = "nvimdiff";
         };

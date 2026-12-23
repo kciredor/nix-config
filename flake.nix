@@ -23,7 +23,7 @@
     # Bootstrap using `bootstrap/macos.sh`.
     darwinConfigurations = {
       "macos" = nix-darwin.lib.darwinSystem {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+        pkgs = import nixpkgs { system = "aarch64-darwin"; config.allowUnfree = true; };
         specialArgs = { inherit inputs outputs; };
         modules = [
           ./hosts/macos.nix
@@ -34,14 +34,14 @@
     # Bootstrap using `bootstrap/linux.sh`.
     homeConfigurations = {
       "kciredor@rs-macbook" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+        pkgs = import nixpkgs { system = "aarch64-darwin"; config.allowUnfree = true; };
         extraSpecialArgs = { inherit inputs outputs; };
         modules = [
           ./hosts/kciredor-rs-macbook.nix
         ];
       };
       "kciredor@starbook" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
         extraSpecialArgs = { inherit inputs outputs; };
         modules = [
           ./hosts/kciredor-starbook.nix
@@ -49,7 +49,7 @@
       };
       # Bootstrap with env vars: NIX_FIRST_BUILD_UID=2000, NIX_BUILD_GROUP_ID=2000.
       "kciredor@cloudtop" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
         extraSpecialArgs = { inherit inputs outputs; };
         modules = [
           ./hosts/kciredor-cloudtop.nix

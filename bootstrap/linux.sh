@@ -9,9 +9,7 @@ type -P xz >/dev/null || (echo "xz not found in path" && exit 1)
 
 sh <(curl -L https://nixos.org/nix/install) --daemon
 mkdir -p ~/.config/nix
-echo "experimental-features = nix-command flakes" >>$HOME/.config/nix/nix.conf
-mkdir -p ~/.config/nixpkgs
-echo -ne "{\n  allowUnfree = true;\n}" >>$HOME/.config/nixpkgs/config.nix
+echo "experimental-features = nix-command flakes" >$HOME/.config/nix/nix.conf
 PATH=/nix/var/nix/profiles/default/bin:$PATH
 
 rm -f ~/.bashrc ~/.profile

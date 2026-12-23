@@ -21,22 +21,4 @@
     rebuild = "home-manager switch -b backup --flake $HOME/nix-config#kciredor@starbook";
     vinix   = "vim ~/nix-config/flake.nix ~/nix-config/hosts/kciredor-starbook.nix ~/nix-config/modules/home.nix ~/nix-config/modules/linux.nix ~/nix-config/modules/linux-desktop.nix";
   };
-
-  programs.git = {
-    settings = {
-      user = {
-        name = "Roderick Schaefer";
-        email = "roderick@kciredor.com";
-      };
-    };
-  };
-
-  programs.jujutsu = {
-    settings = {
-      user = {
-        name = "Roderick Schaefer";
-        email = "roderick@kciredor.com";
-      };
-    };
-  };
 }

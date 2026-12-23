@@ -7,6 +7,10 @@
     clip = "xsel -b";
   };
 
+  home.keyboard.options = [
+    "caps:swapescape"
+  ];
+
   home.packages = with pkgs; [
     libnotify
     xsel  # Required by tmux-yank.
@@ -15,7 +19,6 @@
 
     google-chrome
     zed-editor  # Configured in zed.nix.
-    vscode
   ];
 
   home.activation = {

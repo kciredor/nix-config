@@ -2,11 +2,6 @@
 { pkgs, ... }: {
   ids.gids.nixbld = 30000;
 
-  nix.extraOptions = ''
-    experimental-features = nix-command flakes
-  '';
-  nixpkgs.config.allowUnfree = true;
-
   system.activationScripts.postActivation.text = ''
       $DRY_RUN_CMD grep -q 'pam_tid.so' /etc/pam.d/sudo || /usr/bin/sudo ${pkgs.gnused}/bin/sed -i '2i\
       auth       sufficient     pam_tid.so
@@ -113,7 +108,6 @@
 
     brews = [
       "pam-reattach"  # Required by sudo via TouchID.
-      "pinentry-mac"
       "mas"  # Required by this homebrew plugin to ensure it stays installed.
 
       # Transcribe with Claude.
