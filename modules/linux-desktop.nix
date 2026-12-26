@@ -19,6 +19,8 @@
 
     google-chrome
     zed-editor  # Configured in zed.nix.
+
+    ghidra-bin
   ];
 
   home.activation = {

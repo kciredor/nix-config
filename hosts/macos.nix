@@ -110,6 +110,8 @@
       "pam-reattach"  # Required by sudo via TouchID.
       "mas"  # Required by this homebrew plugin to ensure it stays installed.
 
+      "ghidra"
+
       # Transcribe with Claude.
       "whisper.cpp"
       "ffmpeg"
