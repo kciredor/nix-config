@@ -1,8 +1,4 @@
 { config, pkgs, lib, ... }: {
-  imports = [
-    ./helix.nix
-  ];
-
   news.display = "silent";
 
   home = {
@@ -28,7 +24,6 @@
       difftastic
       file
       tldr
-      neovim
       curl
       wget
       openssl
@@ -90,9 +85,6 @@
       lt      = "eza --tree";
       lg      = "eza -g --long --git";
 
-      vi      = "nvim";
-      vim     = "nvim";
-      vimdiff = "nvim -d";
       cat     = "bat --theme 'Solarized (light)'";
       diff    = "difft";
 
@@ -312,15 +304,22 @@
         };
 
         ui = {
-          merge-editor = "nvimdiff";
+          merge-editor = "vimdiff";
         };
+
+        merge-tools.vimdiff.program = "nvim";
       };
     };
 
-    difftastic = {
+    neovim = {
       enable = true;
 
-      git.enable = true;
+      defaultEditor = true;
+      sideloadInitLua = true;  # Using LazyVim.
+
+      viAlias = true;
+      vimAlias = true;
+      vimdiffAlias = true;
     };
 
     go = {

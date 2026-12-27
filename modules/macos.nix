@@ -1,8 +1,4 @@
 { pkgs, config, ... }: {
-  imports = [
-    ./zed.nix
-  ];
-
   home.packages = with pkgs; [
     m-cli
   ];

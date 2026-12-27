@@ -129,7 +129,6 @@
 
       "orbstack"
       "virtualbox"
-      "zed"  # Configured in zed.nix.
 
       "tradingview"
       "ableton-live-suite"
