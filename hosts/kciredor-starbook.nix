@@ -14,7 +14,7 @@
   home = {
     username = "kciredor";
     homeDirectory = "/home/kciredor";
-    stateVersion = "24.11";
+    stateVersion = "26.05";
   };
 
   home.shellAliases = {

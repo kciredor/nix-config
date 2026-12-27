@@ -24,7 +24,7 @@
   ];
 
   system = {
-    stateVersion = 5;
+    stateVersion = 7;
     primaryUser = "kciredor";  # XXX: See https://github.com/nix-darwin/nix-darwin/pull/1341#issuecomment-2666080741.
 
     defaults = {

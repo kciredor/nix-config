@@ -9,7 +9,7 @@
   home = {
     username = "kciredor";
     homeDirectory = "/Users/kciredor";
-    stateVersion = "23.05";
+    stateVersion = "26.05";
   };
 
   home.shellAliases = {

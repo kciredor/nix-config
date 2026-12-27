@@ -8,7 +8,7 @@
   home = {
     username = "kciredor";
     homeDirectory = "/usr/local/google/home/kciredor";
-    stateVersion = "23.05";
+    stateVersion = "26.05";
   };
 
   home.shellAliases = {
